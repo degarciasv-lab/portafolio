@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David García | Producción Audiovisual</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: #0d0f12; color: #e4e6eb; line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        header { background: rgba(13, 15, 18, 0.95); padding: 1.2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #1f242d; }
+        .logo { font-size: 1.3rem; font-weight: 700; }
+        .logo span { color: #10b981; }
+        nav a { margin-left: 1.5rem; font-size: 0.95rem; color: #b0b3b8; transition: color 0.3s; }
+        nav a:hover { color: #10b981; }
+        .hero { min-height: 75vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 4.5rem 2rem; background: linear-gradient(to bottom, rgba(13, 15, 18, 0.65), rgba(13, 15, 18, 0.98)), url(camara.jpg) center/cover no-repeat; }
+        .hero h1 { font-size: 3.2rem; font-weight: 800; margin-bottom: 0.5rem; color: #fff; }
+        .hero p { font-size: 1.25rem; color: #10b981; font-weight: 600; margin-bottom: 1.2rem; }
+        .hero .subtitulo { max-width: 720px; color: #d1d5db; font-size: 1.05rem; margin-bottom: 2rem; }
+        .botones-hero { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+        .btn { padding: 0.8rem 1.8rem; border-radius: 6px; font-weight: 600; font-size: 0.95rem; transition: 0.2s; cursor: pointer; }
+        .btn-primario { background: #10b981; color: #0d0f12; }
+        .btn-primario:hover { background: #059669; transform: translateY(-2px); }
+        .btn-secundario { background: rgba(255, 255, 255, 0.08); color: #fff; border: 1px solid #374151; }
+        .btn-secundario:hover { border-color: #10b981; transform: translateY(-2px); }
+        .grid-videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+@media (max-width: 900px) { .grid-videos { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .grid-videos { grid-template-columns: 1fr; } }
+        .separador { border-top: 1px solid #1f242d; }
+        .seccion-titulo { text-align: center; margin-bottom: 3rem; }
+        .seccion-titulo h2 { font-size: 2.1rem; color: #fff; margin-bottom: 0.5rem; }
+        .seccion-titulo span { color: #10b981; }
+        .seccion-titulo p { color: #9ca3af; }
+        .grid-cv { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: start; }
+        @media (max-width: 850px) { .grid-cv { grid-template-columns: 1fr; } }
+        .bloque-cv { background: #161a20; border: 1px solid #1f242d; border-radius: 10px; padding: 2rem; }
+        .bloque-experiencia-bg { background: linear-gradient(rgba(18, 22, 28, 0.62), rgba(18, 22, 28, 0.78)), url(perfil.jpg) center/cover no-repeat; }
+        .bloque-cv h3 { font-size: 1.3rem; color: #fff; margin-bottom: 1.5rem; border-left: 3px solid #10b981; padding-left: 0.8rem; }
+        .item-exp { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+        .item-exp:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .fecha-exp { font-size: 0.85rem; color: #10b981; font-weight: 600; display: block; margin-bottom: 0.2rem; }
+        .item-exp h4 { font-size: 1.05rem; color: #fff; margin-bottom: 0.4rem; }
+        .item-exp p { font-size: 0.92rem; color: #e5e7eb; }
+        .cert-item { background: #0d0f12; border: 1px solid #1f242d; border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+        .cert-item h4 { font-size: 1rem; color: #10b981; margin-bottom: 0.3rem; }
+        .cert-item p { font-size: 0.86rem; color: #d1d5db; margin-bottom: 0.7rem; }
+        .enlaces-diplomas { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .link-pdf { font-size: 0.78rem; font-weight: 600; color: #10b981; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35); padding: 0.25rem 0.65rem; border-radius: 4px; }
+        .link-pdf:hover { background: #10b981; color: #0d0f12; }
+        .card-video { background: #161a20; border-radius: 10px; overflow: hidden; border: 1px solid #1f242d; }
+        .card-video video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; display: block; }
+        .card-info { padding: 1.3rem; }
+        .card-info h3 { font-size: 1.15rem; color: #fff; margin-bottom: 0.4rem; }
+        .card-info p { font-size: 0.9rem; color: #9ca3af; }
+        .grid-fotos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+        .card-foto { position: relative; border-radius: 10px; overflow: hidden; background: #161a20; border: 1px solid #1f242d; aspect-ratio: 4 / 3; }
+        .card-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .foto-etiqueta { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.85)); padding: 1.5rem 1rem 0.8rem; color: #fff; font-size: 0.9rem; }
+        footer { background: #090a0c; border-top: 1px solid #1f242d; text-align: center; padding: 3.5rem 2rem; }
+        footer h3 { font-size: 1.6rem; margin-bottom: 0.8rem; }
+        footer p { color: #9ca3af; margin-bottom: 1.5rem; }
+                .copy { margin-top: 2.5rem; font-size: 0.85rem; color: #6b7280; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">David Edgardo <span>García</span></div>
+        <nav>
+            <a href="#trayectoria">Trayectoria</a>
+            <a href="#audiovisual">Audiovisual</a>
+            <a href="#fotografia">Fotografía</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>David García</h1>
+        <p>Producción Audiovisual</p>
+        <div class="subtitulo">
+            Más de 20 años de experiencia liderando la producción de spots publicitarios, documentales, cobertura de prensa y contenido institucional a nivel nacional e internacional. Especialista en flujo de trabajo audiovisual, etalonaje en DaVinci Resolve e integración estratégica de Inteligencia Artificial.
+        </div>
+        <div class="botones-hero">
+            <a href="#audiovisual" class="btn btn-primario">Ver Producciones</a>
+            <a href="#fotografia" class="btn btn-secundario">Ver Fotografía</a>
+            <a href="#trayectoria" class="btn btn-secundario">Experiencia</a>
+        </div>
+    </section>
+    <section id="trayectoria" class="container">
+        <div class="seccion-titulo">
+            <h2>Trayectoria & <span>Certificaciones</span></h2>
+            <p></p>
+        </div>
+
+        <div class="grid-cv">
+            <div class="bloque-cv bloque-experiencia-bg">
+                <h3>Experiencia Destacada</h3>
+                <div class="item-exp">
+                    <span class="fecha-exp">2023 – 2026</span>
+                    <h4>Coordinador de Promos | Canal 10</h4>
+                    <p>Producción, edición y supervisión de calidad para contenidos promocionales, así como realización de spots publicitarios para clientes de Canal 10.</p>
+                </div>
+                <div class="item-exp">
+                                        <span class="fecha-exp">Julio 2019 – Diciembre 2022</span>
+                    <h4>Fotografía Institucional & Producción Audiovisual | Ministerio de Trabajo</h4>
+                    <p>Documentación fotográfica y audiovisual en cumbres internacionales ante la <strong>OIT</strong>, cobertura de visitas oficiales del Ministro de Trabajo en <strong>Naciones Unidas y ACNUR (Ginebra, Suiza)</strong>, además de coberturas sobre temas de migración laboral en <strong>España, Italia y Argentina</strong>.</p>
+                </div>
+                <div class="item-exp">
+                                        <span class="fecha-exp">Agosto 2009 – Junio 2019</span>
+                    <h4>Producción Publicitaria | FOVIAL</h4>
+                    <p>Producción de spots comerciales, fotografía institucional y cobertura periodística durante una década para campañas de alcance masivo y documentación de infraestructura vial a nivel nacional.</p>
+                </div>
+                <div class="item-exp">
+                    <span class="fecha-exp">Más de 20 años de trayectoria</span>
+                    <h4>Productor Audiovisual & Fotógrafo Independiente</h4>
+                    <p>Realización de comerciales, documentales, fotografía corporativa y cobertura de eventos para empresas privadas, agencias y marcas comerciales.</p>
+                </div>
+            </div>
+
+            <div class="bloque-cv">
+                                <h3>Certificaciones Oficiales</h3>
+                
+                <div class="cert-item">
+                    <h4>Blackmagic Design – DaVinci Resolve 20</h4>
+                    <p>Certificaciones oficiales en postproducción, edición profesional y corrección de color cinematográfico.</p>
+                    <div class="enlaces-diplomas">
+                        <a href="certificados/davinci-intro.pdf" target="_blank" class="link-pdf">Introducción ↗</a>
+                        <a href="certificados/davinci-edicion.pdf" target="_blank" class="link-pdf">Guía de Edición ↗</a>
+                        <a href="certificados/davinci-color.pdf" target="_blank" class="link-pdf">Colorización ↗</a>
+                    </div>
+                </div>
+
+                <div class="cert-item">
+                    <h4>Postproducción & Producción Audiovisual | Platzi</h4>
+                    <p>Especialización en edición avanzada en Adobe Premiere Pro, color grading en DaVinci Resolve y producción integral.</p>
+                    <div class="enlaces-diplomas">
+                        <a href="certificados/platzi-premiere.pdf" target="_blank" class="link-pdf">Premiere Avanzado ↗</a>
+                        <a href="certificados/platzi-color.pdf" target="_blank" class="link-pdf">Colorización DaVinci ↗</a>
+                        <a href="certificados/platzi-produccion.pdf" target="_blank" class="link-pdf">Producción Audiovisual ↗</a>
+                        <a href="certificados/platzi-bites.pdf" target="_blank" class="link-pdf">Bites Audiovisuales ↗</a>
+                    </div>
+                </div>
+
+                <div class="cert-item">
+                    <h4>Inteligencia Artificial Aplicada | Santander & Google</h4>
+                    <p>Formación en creación de contenidos con IA, creatividad en imagen/audio y flujos con Google Gemini.</p>
+                    <div class="enlaces-diplomas">
+                        <a href="certificados/ia-contenidos.pdf" target="_blank" class="link-pdf">Contenidos con IA ↗</a>
+                        <a href="certificados/ia-imagen-audio.pdf" target="_blank" class="link-pdf">IA Imagen y Audio ↗</a>
+                        <a href="certificados/ia-gemini.pdf" target="_blank" class="link-pdf">IA con Google Gemini ↗</a>
+                    </div>
+                </div>
+
+                <div class="cert-item">
+                    <h4>Especialización Audiovisual | Equilátero</h4>
+                    <p>Formación avanzada en narrativa audiovisual educativa y dirección de cámara y fotografía.</p>
+                    <div class="enlaces-diplomas">
+                        <a href="certificados/taller-narrativa.pdf" target="_blank" class="link-pdf">Narrativa Audiovisual ↗</a>
+                        <a href="certificados/taller-camara.pdf" target="_blank" class="link-pdf">Dirección de Cámara ↗</a>
+                    </div>
+                </div>
+
+                    <a href="cv-david-garcia.pdf" target="_blank" class="btn btn-primario" style="display: block; text-align: center;">Descargar CV Completo (PDF)</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="audiovisual" class="container separador">
+        <div class="seccion-titulo">
+            <h2>Sección <span>Audiovisual</span></h2>
+            <p>Reels, spots publicitarios, documentales y cobertura institucional</p>
+        </div>
+                <div class="grid-videos">
+            <!-- Video 1 -->
+            <div class="card-video">
+                <iframe src="https://youtube.com/embed/1eKWWKNoORg" style="width: 100%; aspect-ratio: 16 / 9; border: none; display: block;" allowfullscreen></iframe>
+                <div class="card-info">
+                    <h3>Promo Navideño C10</h3>
+                </div>
+            </div>
+
+                        <!-- Video 2 -->
+            <div class="card-video">
+                <iframe src="https://youtube.com/embed/lb3ml2wUAF8?rel=0" style="width: 100%; aspect-ratio: 16 / 9; border: none; display: block;" allowfullscreen></iframe>
+                <div class="card-info">
+                    <h3>Promo NES Mediodía</h3>
+                </div>
+            </div>
+
+            <!-- Video 3 -->
+                        <!-- Video 3 -->
+            <div class="card-video">
+                <iframe src="https://youtube.com/embed/CvnFU_KuPNo?rel=0" style="width: 100%; aspect-ratio: 16 / 9; border: none; display: block;" allowfullscreen></iframe>
+                <div class="card-info">
+                    <h3>Prom PX News</h3>
+                </div>
+            </div>
+    </div>
+</section>
+        <section id="fotografia" class="container separador">
+        <div class="seccion-titulo">
+            <h2>Sección <span>Fotográfica</span></h2>
+            <p>Fotografía institucional, cobertura internacional, retrato y publicidad</p>
+        </div>
+
+        <div class="grid-videos">
+            <!-- Foto 1 -->
+            <div class="card-video">
+                <img src="fotos/foto1.jpg" alt="Foto 1" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+            </div>
+
+            <!-- Foto 2 -->
+            <div class="card-video">
+                <img src="fotos/foto2.jpg" alt="Foto 2" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+            </div>
+
+            <!-- Foto 3 -->
+            <div class="card-video">
+                <img src="fotos/foto3.jpg" alt="Foto 3" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <h3>¿Trabajamos en tu próximo proyecto?</h3>
+        <p>Disponible para producciones audiovisuales, spots publicitarios, documentales, cobertura de prensa y fotografía profesional.</p>
+        
+        <div style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; align-items: center; margin-top: 1.5rem; font-size: 1rem; color: #ffffff;">
+            
+            <!-- WhatsApp -->
+            <a href="https://wa.me" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; color: #ffffff;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+                <span>WhatsApp: +503 6867-8786</span>
+            </a>
+
+            <!-- Teléfono -->
+            <a href="tel:+50368678786" style="display: inline-flex; align-items: center; gap: 0.5rem; color: #ffffff;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                <span>Tel: +503 6867-8786</span>
+            </a>
+
+            <!-- Correo -->
+            <a href="mailto:de.garciaslv@gmail.com" style="display: inline-flex; align-items: center; gap: 0.5rem; color: #ffffff;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                <span>de.garciaslv@gmail.com</span>
+            </a>
+
+        </div>
+
+        <div class="copy">© 2026 David García — San Salvador, El Salvador</div>
+    </footer>
+
+</body>
+</html>
+
+
+
